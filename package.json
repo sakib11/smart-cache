@@ -1,0 +1,79 @@
+{
+  "name": "@sakib11/smart-cache",
+  "version": "1.0.0",
+  "description": "A flexible caching library that automatically caches results of async functions with multiple pluggable storage backends (memory, Redis, filesystem, custom).",
+  "keywords": [
+    "cache",
+    "caching",
+    "memoize",
+    "redis",
+    "lru",
+    "ttl",
+    "stale-while-revalidate",
+    "async-cache",
+    "function-cache",
+    "distributed-cache",
+    "memory-cache",
+    "file-cache",
+    "storage-adapter",
+    "typescript"
+  ],
+  "author": "sakib11",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sakib11/smart-cache"
+  },
+  "homepage": "https://github.com/sakib11/smart-cache#readme",
+  "bugs": {
+    "url": "https://github.com/sakib11/smart-cache/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "ioredis": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "ioredis": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.3",
+    "ioredis": "^5.4.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
